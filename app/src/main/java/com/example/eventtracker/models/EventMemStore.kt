@@ -12,11 +12,13 @@ class EventMemStore {
     }
 
     fun create(event: EventModel) {
+        event.validate()
         event.id = lastId.incrementAndGet()
         events.add(event)
     }
 
     fun update(event: EventModel): Boolean {
+        event.validate()
         val foundEvent = findOne(event.id)
         return if (foundEvent != null) {
             foundEvent.title = event.title
