@@ -12,6 +12,7 @@ import timber.log.Timber
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppData.initialize(this)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         Timber.plant(Timber.DebugTree())

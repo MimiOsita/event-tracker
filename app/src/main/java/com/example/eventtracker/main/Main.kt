@@ -2,8 +2,9 @@ package com.example.eventtracker.main
 
 import com.example.eventtracker.models.EventModel
 import com.example.eventtracker.models.EventMemStore
+import java.io.File
 
-val store = EventMemStore()
+val store = EventMemStore(File("events.json"))
 
 fun main() {
     println("=== Event Tracker ===")
