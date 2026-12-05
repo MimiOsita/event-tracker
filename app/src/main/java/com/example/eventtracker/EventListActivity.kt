@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.eventtracker.main.deleteEvent
 import com.example.eventtracker.models.EventModel
 import timber.log.Timber
+import android.app.AlertDialog
 
 class EventListActivity : AppCompatActivity() {
 
@@ -26,7 +27,7 @@ class EventListActivity : AppCompatActivity() {
         adapter = EventAdapter(
             events = AppData.events.findAll(),
             onEdit = { event -> editEvent(event) },
-            onDelete = { event -> deleteEvent(event) }
+            onDelete = { event -> showDeleteConfirmationDialog(event) }
         )
 
         recyclerView.layoutManager = LinearLayoutManager(this)
@@ -52,10 +53,17 @@ class EventListActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    private fun deleteEvent(event: EventModel) {
-        Timber.i("Deleted event id=${event.id}, title=${event.title}")
-        AppData.events.delete(event.id)
-        adapter.updateEvents(AppData.events.findAll())
+    private fun showDeleteConfirmationDialog(event: EventModel) {
+        AlertDialog.Builder(this)
+            .setTitle("Delete this event?")
+            .setMessage("Are you sure you want to delete ${event.title}?")
+            .setPositiveButton("Delete") { _, _ ->
+                Timber.i("Deleted event id=${event.id}, title=${event.title}")
+                AppData.events.delete(event.id)
+                adapter.updateEvents(AppData.events.findAll())
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
 
     }
 }
