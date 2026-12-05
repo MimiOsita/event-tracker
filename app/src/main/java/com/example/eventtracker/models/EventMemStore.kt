@@ -38,6 +38,7 @@ class EventMemStore(private val file: File) {
             foundEvent.time = event.time
             foundEvent.x = event.x
             foundEvent.y = event.y
+            foundEvent.imageUri = event.imageUri
 
             true
         } else {
