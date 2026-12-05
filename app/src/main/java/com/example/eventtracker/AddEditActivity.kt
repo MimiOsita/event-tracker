@@ -96,44 +96,54 @@ class AddEditActivity : AppCompatActivity() {
             yInput.error = "Enter a valid number"
             return
         }
+        try {
 
-        if (editingId == null) {
-            val event = EventModel(
-                title = title,
-                description = description,
-                date = date,
-                time = time,
-                x = x,
-                y = y
-            )
+            if (editingId == null) {
+                val event = EventModel(
+                    title = title,
+                    description = description,
+                    date = date,
+                    time = time,
+                    x = x,
+                    y = y
+                )
 
-            AppData.events.create(event)
-            Timber.i("Created event id=${event.id}, title=${event.title}")
+                AppData.events.create(event)
+                Timber.i("Created event id=${event.id}, title=${event.title}")
+                Toast.makeText(
+                    this,
+                    "Event created",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                val event = EventModel(
+                    id = editingId!!,
+                    title = title,
+                    description = description,
+                    date = date,
+                    time = time,
+                    x = x,
+                    y = y
+                )
+
+                AppData.events.update(event)
+                Timber.d("Editing event id=${event.id}, title=${event.title}")
+                Toast.makeText(
+                    this,
+                    "Event updated",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            finish()
+        } catch (e: IllegalArgumentException) {
             Toast.makeText(
                 this,
-                "Event created",
-                Toast.LENGTH_SHORT
+                e.message ?: "Please check the entered values.",
+                Toast.LENGTH_LONG
             ).show()
-        } else {
-            val event = EventModel(
-                id = editingId!!,
-                title = title,
-                description = description,
-                date = date,
-                time = time,
-                x = x,
-                y = y
-            )
 
-            AppData.events.update(event)
-            Timber.d("Editing event id=${event.id}, title=${event.title}")
-            Toast.makeText(
-                this,
-                "Event updated",
-                Toast.LENGTH_SHORT
-            ).show()
+
         }
-
-        finish()
     }
 }
