@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.eventtracker.main.deleteEvent
 import com.example.eventtracker.models.EventModel
+import timber.log.Timber
 
 class EventListActivity : AppCompatActivity() {
 
@@ -52,6 +53,7 @@ class EventListActivity : AppCompatActivity() {
     }
 
     private fun deleteEvent(event: EventModel) {
+        Timber.i("Deleted event id=${event.id}, title=${event.title}")
         AppData.events.delete(event.id)
         adapter.updateEvents(AppData.events.findAll())
 
