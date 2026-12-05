@@ -8,6 +8,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.eventtracker.models.EventModel
 import timber.log.Timber
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 
 
 class AddEditActivity : AppCompatActivity() {
@@ -18,8 +21,10 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var timeInput: EditText
     private lateinit var xInput: EditText
     private lateinit var yInput: EditText
+    private lateinit var imagePreview: ImageView
 
     private var editingId: Long? = null
+    private var selectedImageUri: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,11 @@ class AddEditActivity : AppCompatActivity() {
         timeInput = findViewById(R.id.timeInput)
         xInput = findViewById(R.id.xInput)
         yInput = findViewById(R.id.yInput)
+        imagePreview = findViewById(R.id.imageView)
+
+        findViewById<Button>(R.id.selectImageButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         val saveButton = findViewById<Button>(R.id.saveButton)
         val cancelButton = findViewById<Button>(R.id.cancelButton)
@@ -53,6 +63,23 @@ class AddEditActivity : AppCompatActivity() {
         }
     }
 
+    val imagePicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri != null) {
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {
+
+                }
+
+                selectedImageUri = uri
+                imagePreview.setImageURI(uri)
+            }
+        }
+
     private fun loadExistingEvent(id: Long) {
         val event = AppData.events.findOne(id)
 
@@ -72,6 +99,14 @@ class AddEditActivity : AppCompatActivity() {
         timeInput.setText(event.time)
         xInput.setText(event.x.toString())
         yInput.setText(event.y.toString())
+
+        selectedImageUri = event.imageUri?.let { Uri.parse(it) }
+
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        } else {
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
     }
 
     private fun saveEvent() {
