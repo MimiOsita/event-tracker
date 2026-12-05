@@ -7,6 +7,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.eventtracker.models.EventModel
+import timber.log.Timber
 
 
 class AddEditActivity : AppCompatActivity() {
@@ -107,6 +108,7 @@ class AddEditActivity : AppCompatActivity() {
             )
 
             AppData.events.create(event)
+            Timber.i("Created event id=${event.id}, title=${event.title}")
             Toast.makeText(
                 this,
                 "Event created",
@@ -124,6 +126,7 @@ class AddEditActivity : AppCompatActivity() {
             )
 
             AppData.events.update(event)
+            Timber.d("Editing event id=${event.id}, title=${event.title}")
             Toast.makeText(
                 this,
                 "Event updated",
