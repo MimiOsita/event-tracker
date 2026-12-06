@@ -176,7 +176,8 @@ class AddEditActivity : AppCompatActivity() {
                     date = date,
                     time = time,
                     x = x,
-                    y = y
+                    y = y,
+                    imageUri = selectedImageUri?.toString()
                 )
 
                 AppData.events.create(event)
@@ -194,7 +195,8 @@ class AddEditActivity : AppCompatActivity() {
                     date = date,
                     time = time,
                     x = x,
-                    y = y
+                    y = y,
+                    imageUri = selectedImageUri?.toString()
                 )
 
                 AppData.events.update(event)
