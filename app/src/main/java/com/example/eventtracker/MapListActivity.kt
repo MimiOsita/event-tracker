@@ -29,7 +29,7 @@ class MapListActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        Configuration.getInstance().userAgentValue = packageName
+        Configuration.getInstance().userAgentValue = "EventTracker/1.0 (SETU student project)"
         setContentView(R.layout.activity_map_list)
 
         mapView = findViewById(R.id.mapList)
