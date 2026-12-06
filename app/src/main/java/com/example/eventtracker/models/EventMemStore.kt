@@ -39,6 +39,7 @@ class EventMemStore(private val file: File) {
             foundEvent.x = event.x
             foundEvent.y = event.y
             foundEvent.imageUri = event.imageUri
+            save()
 
             true
         } else {
@@ -50,6 +51,7 @@ class EventMemStore(private val file: File) {
         val foundEvent = findOne(id)
         return if (foundEvent != null) {
             events.remove(foundEvent)
+            save()
 
             true
         } else {
