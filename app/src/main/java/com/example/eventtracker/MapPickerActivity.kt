@@ -17,6 +17,7 @@ class MapPickerActivity : AppCompatActivity() {
 
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
+    private var marker: Marker? = null
     private var markerTitle = "Selected location"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,18 +42,18 @@ class MapPickerActivity : AppCompatActivity() {
         setSelectedPoint(start)
         showExistingMarkers()
         val receiver = object : MapEventsReceiver {
-            override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean {
+            override fun singleTapConfirmedHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
                 return true
             }
 
-            override fun longPressHelper(p: GeoPoint?): Boolean {
+            override fun longPressHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
                 return true
             }
         }
 
-        map.overlay.add(0, MapEventsOverlay(receiver))
+        map.overlays.add(0, MapEventsOverlay(receiver))
 
         findViewById<Button>(R.id.confirmLocationButton).setOnClickListener {
             val point = selectedPoint ?: return@setOnClickListener
