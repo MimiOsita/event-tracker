@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="purple_primary">#FF6A1B9A</color>
+    <color name="purple_light_container">#FFF3E5F5</color>
+    <color name="purple_dark_text">FF38006B</color>
+    <color name="coral_secondary">#FFFF6F61</color>
+    <color name="light_background">#FFFFFBFE</color>
+    <color name="dark_text">#FF1C1B1F</color>
 </resources>
