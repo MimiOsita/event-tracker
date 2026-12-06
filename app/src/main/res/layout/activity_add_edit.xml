@@ -71,7 +71,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="180dp"
                     android:scaleType="centerCrop"
-                    app:srcCompate="@drawable/ic_launcher_foreground" />
+                    app:srcCompat="@drawable/ic_launcher_foreground" />
 
                 <Button
                     android:id="@+id/selectImageButton"
