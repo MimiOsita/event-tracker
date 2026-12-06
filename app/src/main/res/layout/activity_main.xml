@@ -42,6 +42,14 @@
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
             android:text="Add Event" />
+
+        <Button
+            android:id="@+id/viewMapButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:text="View Map" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
